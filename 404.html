@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1e4c4a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Learning" />
+    <meta
+      name="description"
+      content="A self-paced college course for one learner. Syllabi, lectures, quizzes, assignments, and due dates, saved on this device."
+    />
+    <link rel="icon" href="/learning-program/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/learning-program/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/learning-program/manifest.webmanifest" />
+    <title>Learning Program</title>
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem("lp-theme")
+          var dark =
+            t === "dark" ||
+            (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          document.documentElement.dataset.theme = dark ? "dark" : "light"
+          document.documentElement.style.colorScheme = dark ? "dark" : "light"
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", dark ? "#12110f" : "#1e4c4a")
+        } catch (e) {}
+        var version = "2"
+        window.__lpReady = Promise.resolve()
+        if (!("serviceWorker" in navigator) || location.protocol === "file:") return
+        var previous = null
+        try {
+          previous = localStorage.getItem("lp-sw-version")
+        } catch (e) {}
+        if (previous === version) return
+        window.__lpReady = navigator.serviceWorker
+          .getRegistrations()
+          .then(function (regs) {
+            return Promise.all(
+              regs.map(function (reg) {
+                return reg.unregister()
+              }),
+            )
+          })
+          .then(function () {
+            try {
+              localStorage.setItem("lp-sw-version", version)
+            } catch (e) {}
+            if (navigator.serviceWorker.controller) location.reload()
+          })
+          .catch(function () {})
+      })()
+    </script>
+    <script type="module" crossorigin src="/learning-program/assets/index-DIrXd5R4.js"></script>
+    <link rel="stylesheet" crossorigin href="/learning-program/assets/style-BIVA57Dp.css">
+  </head>
+  <body>
+    <div id="root">
+      <p style="font-family: Georgia, 'Times New Roman', serif; padding: 24px; max-width: 36rem">
+        Opening your courses…
+      </p>
+    </div>
+  </body>
+</html>
