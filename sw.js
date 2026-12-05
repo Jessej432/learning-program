@@ -1,4 +1,4 @@
-const CACHE = "learning-program-v3"
+const CACHE = "learning-program-v4"
 const ROOT = "/learning-program/"
 
 self.addEventListener("install", (event) => {
